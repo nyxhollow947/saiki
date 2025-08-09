@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel - SAIKI Gaming Protection</title>
+    <link rel="stylesheet" href="admin.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <i class="fas fa-shield-alt"></i>
+                <span>SAIKI Admin</span>
+            </div>
+            <div class="nav-menu">
+                <div class="admin-info">
+                    <i class="fas fa-user-shield"></i>
+                    <span id="adminName">Administrator</span>
+                </div>
+                <button class="logout-btn" id="adminLogout">
+                    <i class="fas fa-sign-out-alt"></i>
+                    Logout
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="admin-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-menu">
+                <div class="menu-item active" data-section="dashboard">
+                    <i class="fas fa-tachometer-alt"></i>
+                    <span>Dashboard</span>
+                </div>
+                <div class="menu-item" data-section="users">
+                    <i class="fas fa-users"></i>
+                    <span>User Management</span>
+                </div>
+                <div class="menu-item" data-section="funds">
+                    <i class="fas fa-wallet"></i>
+                    <span>Fund Management</span>
+                </div>
+                <div class="menu-item" data-section="purchases">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span>Purchase History</span>
+                </div>
+                <div class="menu-item" data-section="settings">
+                    <i class="fas fa-cog"></i>
+                    <span>Settings</span>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- Dashboard Section -->
+            <section class="content-section active" id="dashboard">
+                <div class="section-header">
+                    <h1>Dashboard Overview</h1>
+                    <p>System statistics and recent activity</p>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="totalUsers">0</h3>
+                            <p>Total Users</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-dollar-sign"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="totalRevenue">$0</h3>
+                            <p>Total Revenue</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-shield-alt"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="totalPurchases">0</h3>
+                            <p>DataDome Sales</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-user-plus"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="activeUsers">0</h3>
+                            <p>Active Users</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dashboard-charts">
+                    <div class="chart-container">
+                        <h3>Recent Activity</h3>
+                        <div class="activity-list" id="recentActivity">
+                            <!-- Activity items will be populated by JavaScript -->
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- User Management Section -->
+            <section class="content-section" id="users">
+                <div class="section-header">
+                    <h1>User Management</h1>
+                    <button class="primary-btn" id="addUserBtn">
+                        <i class="fas fa-plus"></i>
+                        Add New User
+                    </button>
+                </div>
+
+                <div class="users-table-container">
+                    <table class="users-table">
+                        <thead>
+                            <tr>
+                                <th>Username</th>
+                                <th>Email</th>
+                                <th>Balance</th>
+                                <th>DataDome Uses</th>
+                                <th>Join Date</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="usersTableBody">
+                            <!-- Users will be populated by JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Fund Management Section -->
+            <section class="content-section" id="funds">
+                <div class="section-header">
+                    <h1>Fund Management</h1>
+                    <p>Manage user balances and fund transactions</p>
+                </div>
+
+                <div class="fund-actions">
+                    <div class="search-container">
+                        <input type="text" id="userSearch" placeholder="Search user...">
+                        <i class="fas fa-search"></i>
+                    </div>
+                </div>
+
+                <div class="funds-table-container">
+                    <table class="funds-table">
+                        <thead>
+                            <tr>
+                                <th>Username</th>
+                                <th>Current Balance</th>
+                                <th>Total Added</th>
+                                <th>Total Spent</th>
+                                <th>Last Transaction</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="fundsTableBody">
+                            <!-- Fund data will be populated by JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Purchase History Section -->
+            <section class="content-section" id="purchases">
+                <div class="section-header">
+                    <h1>Purchase History</h1>
+                    <p>All DataDome protection purchases</p>
+                </div>
+
+                <div class="purchases-table-container">
+                    <table class="purchases-table">
+                        <thead>
+                            <tr>
+                                <th>Purchase ID</th>
+                                <th>Username</th>
+                                <th>Product</th>
+                                <th>Amount</th>
+                                <th>Uses</th>
+                                <th>Date</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="purchasesTableBody">
+                            <!-- Purchase data will be populated by JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Settings Section -->
+            <section class="content-section" id="settings">
+                <div class="section-header">
+                    <h1>System Settings</h1>
+                    <p>Configure system parameters</p>
+                </div>
+
+                <div class="settings-grid">
+                    <div class="settings-card">
+                        <h3>DataDome Pricing</h3>
+                        <div class="setting-item">
+                            <label for="datadomePrice">Price per 10 uses ($)</label>
+                            <input type="number" id="datadomePrice" value="50" min="1" max="500">
+                        </div>
+                        <div class="setting-item">
+                            <label for="datadomeUses">Uses per purchase</label>
+                            <input type="number" id="datadomeUses" value="10" min="1" max="100">
+                        </div>
+                        <button class="save-btn" id="savePricingBtn">Save Pricing</button>
+                    </div>
+
+                    <div class="settings-card">
+                        <h3>System Maintenance</h3>
+                        <div class="setting-item">
+                            <button class="danger-btn" id="clearCacheBtn">Clear System Cache</button>
+                        </div>
+                        <div class="setting-item">
+                            <button class="danger-btn" id="resetStatsBtn">Reset Statistics</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Add User Modal -->
+    <div class="modal-overlay" id="addUserModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3>Add New User</h3>
+                <button class="modal-close" id="closeAddUserModal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form id="addUserForm">
+                    <div class="form-group">
+                        <label for="newUsername">Username</label>
+                        <input type="text" id="newUsername" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="newEmail">Email</label>
+                        <input type="email" id="newEmail" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="newPassword">Password</label>
+                        <input type="password" id="newPassword" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="initialBalance">Initial Balance ($)</label>
+                        <input type="number" id="initialBalance" value="0" min="0">
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="cancel-btn" id="cancelAddUser">Cancel</button>
+                <button class="confirm-btn" id="confirmAddUser">Create User</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Edit User Modal -->
+    <div class="modal-overlay" id="editUserModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3>Edit User</h3>
+                <button class="modal-close" id="closeEditUserModal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form id="editUserForm">
+                    <input type="hidden" id="editUserId">
+                    <div class="form-group">
+                        <label for="editUsername">Username</label>
+                        <input type="text" id="editUsername" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="editEmail">Email</label>
+                        <input type="email" id="editEmail" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="editPassword">New Password (leave blank to keep current)</label>
+                        <input type="password" id="editPassword">
+                    </div>
+                    <div class="form-group">
+                        <label for="editBalance">Balance ($)</label>
+                        <input type="number" id="editBalance" min="0" step="0.01">
+                    </div>
+                    <div class="form-group">
+                        <label for="editDatadomeUses">DataDome Uses</label>
+                        <input type="number" id="editDatadomeUses" min="0">
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="cancel-btn" id="cancelEditUser">Cancel</button>
+                <button class="confirm-btn" id="confirmEditUser">Update User</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Funds Modal -->
+    <div class="modal-overlay" id="addFundsModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3>Add Funds to User</h3>
+                <button class="modal-close" id="closeAddFundsModal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="user-info" id="fundsUserInfo">
+                    <!-- User info will be populated -->
+                </div>
+                <div class="form-group">
+                    <label for="fundsAmount">Amount to Add ($)</label>
+                    <input type="number" id="fundsAmount" min="0.01" step="0.01" required>
+                </div>
+                <div class="form-group">
+                    <label for="fundsReason">Reason (optional)</label>
+                    <textarea id="fundsReason" placeholder="Reason for adding funds..."></textarea>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="cancel-btn" id="cancelAddFunds">Cancel</button>
+                <button class="confirm-btn" id="confirmAddFunds">Add Funds</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Success Modal -->
+    <div class="modal-overlay" id="successModal">
+        <div class="modal success">
+            <div class="success-icon">
+                <i class="fas fa-check-circle"></i>
+            </div>
+            <h3 id="successTitle">Success!</h3>
+            <p id="successMessage">Operation completed successfully.</p>
+            <button class="success-btn" id="closeSuccessModal">Continue</button>
+        </div>
+    </div>
+
+    <script src="admin.js"></script>
+</body>
+</html>

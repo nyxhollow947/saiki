@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Powered By: SAIKI - Premium Gaming Protection</title>
+    <link rel="stylesheet" href="landing.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <i class="fas fa-shield-alt"></i>
+                <span>Powered By: SAIKI</span>
+            </div>
+            <div class="nav-menu">
+                <a href="#games" class="nav-link">Games</a>
+                <a href="#pricing" class="nav-link">Pricing</a>
+                <a href="#support" class="nav-link">Support</a>
+                <div class="profile-menu" id="profileMenu">
+                    <div class="profile-trigger" id="profileTrigger">
+                        <div class="profile-avatar">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <span class="profile-name">Player</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="profile-dropdown" id="profileDropdown">
+                        <div class="profile-info">
+                            <div class="profile-avatar-large">
+                                <i class="fas fa-user"></i>
+                            </div>
+                            <div class="profile-details">
+                                <h3>Gaming Pro</h3>
+                                <p>player@gamemail.com</p>
+                            </div>
+                        </div>
+                        <div class="profile-funds">
+                            <div class="funds-display">
+                                <i class="fas fa-wallet"></i>
+                                <span class="funds-label">Balance:</span>
+                                <span class="funds-amount" id="fundsAmount">\$150.00</span>
+                            </div>
+                            <button class="add-funds-btn" id="addFundsBtn">
+                                <i class="fas fa-plus"></i>
+                                Add Funds
+                            </button>
+                        </div>
+                        <hr class="profile-divider">
+                        <a href="#" class="profile-link" id="settingsBtn">
+                            <i class="fas fa-cog"></i>
+                            Settings
+                        </a>
+                        <a href="#" class="profile-link" id="purchaseHistoryBtn">
+                            <i class="fas fa-history"></i>
+                            Purchase History
+                        </a>
+                        <a href="#" class="profile-link" id="pastebinBtn">
+                            <i class="fas fa-paste"></i>
+                            Paste Bin
+                        </a>
+                        <a href="#" class="profile-link logout" id="logoutBtn">
+                            <i class="fas fa-sign-out-alt"></i>
+                            Logout
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-background">
+            <div class="hero-particles"></div>
+        </div>
+        <div class="hero-content">
+            <h1 class="hero-title">Premium DataDome</h1>
+            <p class="hero-subtitle">Verified DataDome Active</p>
+            <div class="hero-cta">
+                <button class="cta-button primary" onclick="scrollToGames()">
+                    <span>Choose Your Game</span>
+                    <i class="fas fa-arrow-right"></i>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Games Selection -->
+    <section class="games-section" id="games">
+        <div class="container">
+            <div class="section-header">
+                <h2>Choose Your Game</h2>
+                <p>Select from our supported online games</p>
+            </div>
+            
+            <div class="games-grid">
+                <!-- Call of Duty -->
+                <div class="game-card active" data-game="cod">
+                    <div class="game-image">
+                        <img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?w=400&h=300&fit=crop" alt="Call of Duty">
+                        <div class="game-overlay">
+                            <i class="fas fa-crosshairs"></i>
+                        </div>
+                    </div>
+                    <div class="game-info">
+                        <h3>Call of Duty</h3>
+                        <p>Advanced Warfare Protection</p>
+                        <div class="game-status available">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Available Now</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- MLBB -->
+                <div class="game-card coming-soon" data-game="mlbb">
+                    <div class="game-image">
+                        <img src="https://images.unsplash.com/photo-1566577134815-3d3c3ba0fb94?w=400&h=300&fit=crop" alt="Mobile Legends">
+                        <div class="game-overlay">
+                            <i class="fas fa-mobile-alt"></i>
+                        </div>
+                        <div class="coming-soon-badge">
+                            <span>Coming Soon</span>
+                        </div>
+                    </div>
+                    <div class="game-info">
+                        <h3>Mobile Legends: Bang Bang</h3>
+                        <p>Mobile Gaming Protection</p>
+                        <div class="game-status coming-soon">
+                            <i class="fas fa-clock"></i>
+                            <span>Coming Soon</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- DataDome Store -->
+    <section class="store-section" id="store">
+        <div class="container">
+            <div class="section-header">
+                <h2>DataDome Protection</h2>
+                <p>Premium anti-capcha protection for Call of Duty</p>
+            </div>
+            
+            <div class="store-grid">
+                <div class="protection-package">
+                    <div class="package-header">
+                        <div class="package-icon">
+                            <i class="fas fa-shield-alt"></i>
+                        </div>
+                        <h3>DataDome Protection</h3>
+                        <p>Advanced anti-detection system</p>
+                    </div>
+                    
+                    <div class="package-features">
+                        <div class="feature-item">
+                            <i class="fas fa-check"></i>
+                            <span>Undetectable Capcha</span>
+                        </div>
+                        <div class="feature-item">
+                            <i class="fas fa-check"></i>
+                            <span>Real-time Datadome</span>
+                        </div>
+                        <div class="feature-item">
+                            <i class="fas fa-check"></i>
+                            <span>1K-Lines Support</span>
+                        </div>
+                        <div class="feature-item">
+                            <i class="fas fa-check"></i>
+                            <span>Multiple Checker</span>
+                        </div>
+                    </div>
+                    
+                    <div class="package-pricing">
+                        <div class="price-display">
+                            <span class="price-amount">\$50.00</span>
+                            <span class="price-period">per 10 uses</span>
+                        </div>
+                        <button class="buy-button" id="buyDatadomeBtn">
+                            <i class="fas fa-shopping-cart"></i>
+                            <span>Buy DataDome</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Purchase Modal -->
+    <div class="modal-overlay" id="purchaseModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3>Purchase DataDome Protection</h3>
+                <button class="modal-close" id="closeModal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="purchase-summary">
+                    <div class="purchase-item">
+                        <div class="item-info">
+                            <h4>DataDome Protection</h4>
+                            <p>10 uses for Call of Duty</p>
+                        </div>
+                        <div class="item-price">\$50.00</div>
+                    </div>
+                    <div class="purchase-total">
+                        <div class="total-row">
+                            <span>Subtotal:</span>
+                            <span>\$50.00</span>
+                        </div>
+                        <div class="total-row">
+                            <span>Tax:</span>
+                            <span>\$0.00</span>
+                        </div>
+                        <div class="total-row final">
+                            <span>Total:</span>
+                            <span>\$50.00</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="payment-section">
+                    <h4>Payment Method</h4>
+                    <div class="balance-payment">
+                        <div class="balance-info">
+                            <i class="fas fa-wallet"></i>
+                            <span>Account Balance: $<span id="modalFundsAmount">150.00</span></span>
+                        </div>
+                        <button class="payment-method-btn active" data-method="balance">
+                            <i class="fas fa-check"></i>
+                            Use Account Balance
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="cancel-btn" id="cancelPurchase">Cancel</button>
+                <button class="confirm-btn" id="confirmPurchase">
+                    <i class="fas fa-lock"></i>
+                    Confirm Purchase
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Funds Modal -->
+    <div class="modal-overlay" id="addFundsModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3>Add Funds</h3>
+                <button class="modal-close" id="closeAddFundsModal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="funds-options">
+                    <div class="amount-selection">
+                        <h4>Select Amount</h4>
+                        <div class="amount-buttons">
+                            <button class="amount-btn" data-amount="25">$25</button>
+                            <button class="amount-btn" data-amount="50">$50</button>
+                            <button class="amount-btn" data-amount="100">$100</button>
+                            <button class="amount-btn" data-amount="200">$200</button>
+                        </div>
+                        <div class="custom-amount">
+                            <input type="number" id="customAmount" placeholder="Custom amount" min="10" max="1000">
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="cancel-btn" id="cancelAddFunds">Cancel</button>
+                <button class="confirm-btn" id="confirmAddFunds">
+                    <i class="fas fa-plus"></i>
+                    Add Funds
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Success Modal -->
+    <div class="modal-overlay" id="successModal">
+        <div class="modal success">
+            <div class="success-icon">
+                <i class="fas fa-check-circle"></i>
+            </div>
+            <h3 id="successTitle">Purchase Successful!</h3>
+            <p id="successMessage">Your DataDome protection has been activated.</p>
+            <button class="success-btn" id="closeSuccessModal">Continue</button>
+        </div>
+    </div>
+
+    <!-- Paste Bin Modal -->
+    <div class="modal-overlay" id="pastebinModal">
+        <div class="modal large">
+            <div class="modal-header">
+                <h3>Paste Bin</h3>
+                <button class="modal-close" id="closePastebinModal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="pastebin-container">
+                    <div class="pastebin-toolbar">
+                        <div class="toolbar-left">
+                            <button class="toolbar-btn" id="newPasteBtn">
+                                <i class="fas fa-plus"></i>
+                                New Paste
+                            </button>
+                            <button class="toolbar-btn" id="clearPasteBtn">
+                                <i class="fas fa-trash"></i>
+                                Clear
+                            </button>
+                        </div>
+                        <div class="toolbar-right">
+                            <select id="pasteLanguage" class="language-selector">
+                                <option value="text">Plain Text</option>
+                                <option value="javascript">JavaScript</option>
+                                <option value="python">Python</option>
+                                <option value="json">JSON</option>
+                                <option value="xml">XML</option>
+                                <option value="css">CSS</option>
+                                <option value="html">HTML</option>
+                            </select>
+                            <button class="toolbar-btn primary" id="savePasteBtn">
+                                <i class="fas fa-save"></i>
+                                Save
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="pastebin-content">
+                        <div class="paste-tabs">
+                            <div class="tab active" data-tab="1">
+                                <span>Paste 1</span>
+                                <i class="fas fa-times tab-close"></i>
+                            </div>
+                            <button class="add-tab-btn" id="addTabBtn">
+                                <i class="fas fa-plus"></i>
+                            </button>
+                        </div>
+                        
+                        <div class="paste-editor">
+                            <textarea id="pasteEditor" placeholder="Paste your code or text here..."></textarea>
+                            <div class="editor-status">
+                                <span class="character-count">0 characters</span>
+                                <span class="line-count">1 line</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="saved-pastes">
+                        <h4>Saved Pastes</h4>
+                        <div class="paste-list" id="pasteList">
+                            <div class="paste-item">
+                                <div class="paste-info">
+                                    <div class="paste-title">DataDome Config</div>
+                                    <div class="paste-meta">
+                                        <span class="paste-language">JavaScript</span>
+                                        <span class="paste-date">2 hours ago</span>
+                                    </div>
+                                </div>
+                                <div class="paste-actions">
+                                    <button class="action-btn" title="Load">
+                                        <i class="fas fa-upload"></i>
+                                    </button>
+                                    <button class="action-btn" title="Copy">
+                                        <i class="fas fa-copy"></i>
+                                    </button>
+                                    <button class="action-btn danger" title="Delete">
+                                        <i class="fas fa-trash"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="landing.js"></script>
+</body>
+</html>
